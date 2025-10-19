@@ -1,0 +1,137 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root{
+    --bg-color: #333; 
+    --text-color:#f4f4f4;
+}
+
+header{
+    background-color: var(--bg-color);
+    color: var(--text-color);
+}
+
+body{
+    min-height: 100vh;
+    display: flex;
+    flex-flow: column nowrap;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+:is(header:hover, header.focus-within) .menu-button{
+    background-color: transparent;
+}
+:is(header:hover, header.focus-within) .menu-button::before{
+    transform: translate(-20px) rotate(45deg);
+}
+:is(header:hover, header.focus-within) .menu-button::after{
+    transform: translate(-20px) rotate(-45deg);
+}
+:is(header:hover, header.focus-within) nav{
+    display: block;
+}
+
+.header{
+    padding: 0.25rem 0.25rem;
+    display: flex;
+    flex-flow: row nowrap;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.hamburger-menu{
+    background-color: transparent;
+    border: none;
+    width: 48px;
+    height: 48px;
+    display: flex;
+    flex-flow: column nowrap;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    
+}
+
+
+.menu-button,
+.menu-button::before,
+.menu-button::after{
+    width: 40px;
+    height: 5px;
+    background-color: var(--text-color);
+    border-radius: 2px;
+    position: absolute;
+    transition: all 0.3s;
+}
+.menu-button::before,
+.menu-button::after{
+    content: "";
+}
+.menu-button::before{
+    transform: translate(-20px, -12px);
+}
+.menu-button::after{
+    transform: translate(-20px, 12px);
+}
+
+nav{
+    display: none;
+    transform-origin: top center;
+    animation: showMenu 0.5s ease-in-out forwards;
+    }
+
+    @keyframes showMenu{
+        0%{
+            transform: scaleY(1);
+    
+        }
+        80%{
+            transform: scaleY(1.2);
+    
+        }
+        100%{
+            transform: scaleY(1);
+    
+        }
+        
+    }
+
+nav ul{
+    list-style: none;
+    display: flex;
+    flex-flow: column nowrap;
+    gap: 1rem;
+    padding: 1rem;
+    text-align: center;
+
+}
+nav li{
+    color: white;
+    padding: 0.5rem;
+    font-size: 1.5rem;
+    border-top: #f4f4f4 1px solid;
+
+}
+
+nav a{ 
+    display: block;
+    width: 80%;
+    margin: 0 auto;
+    text-align: center;
+}
+
+nav a:any-link{
+    text-decoration: none;
+    font-weight: bold;
+    color: var(--text-color);
+   
+}
+
+nav a:hover,
+nav a:focus{
+    transform: scale(1.2);
+     transition: all 0.3s;
+}
